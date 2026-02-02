@@ -8,7 +8,7 @@
 
 This project presents a comprehensive deep learning study focused on **Convolutional Neural Network (CNN) architecture experimentation** and **model interpretability** using the Mini-ImageNet dataset. The work is divided into two main parts:
 
-- **Part A**: Systematic experimentation with 7 different CNN architectures to understand the impact of various design choices (convolutional layers, fully connected layers, pooling strategies, dropout) on classification performance.
+- **Part A**: Systematic experimentation with 6 different CNN architectures to understand the impact of various design choices (convolutional layers, fully connected layers, pooling strategies, dropout) on classification performance.
 
 - **Part B**: Model interpretability analysis using **occlusion sensitivity** to visualize which image regions are most critical for the model's classification decisions.
 
@@ -98,7 +98,7 @@ The project demonstrates best practices in deep learning experimentation, includ
 
 #### Experimental Configurations
 
-Eight different CNN architectures were systematically tested:
+Six different CNN architectures were systematically tested:
 
 1. **Config 1: Shallow Network**
    - 1 convolutional layer (64 filters)
@@ -128,11 +128,6 @@ Eight different CNN architectures were systematically tested:
 6. **Config 6: Balanced Architecture**
    - 3 convolutional layers (64, 128, 256 filters)
    - 2 FC layers (512, 256 units)
-   - Dropout: 0.3
-
-7. **Config 7: Very Deep Network**
-   - 4 convolutional layers (32, 64, 128, 256 filters)
-   - 3 FC layers (512, 256, 128 units)
    - Dropout: 0.3
 
 #### Training Configuration
@@ -184,46 +179,49 @@ Occlusion sensitivity is a model interpretability technique that:
 
 #### Best Performing Configuration
 
-**Config 5: Multiple FC Layers**
-- **Test Accuracy:** 14.33%
-- **Architecture:** 2 Conv layers (32, 64) + 2 FC layers (256, 128)
-- **Parameters:** 7,282,337
-- **Key Insight:** Additional FC layers improved feature learning capacity
+**Config 6: Balanced Architecture**
+- **Test Accuracy:** 39.70%
+- **Validation Accuracy:** 40.36%
+- **Architecture:** 3 Conv layers (64, 128, 256) + 2 FC layers (512, 256)
+- **Parameters:** 13,619,233
+- **Key Insight:** Balanced depth with multiple FC layers achieved optimal performance
 
 #### Performance Summary
 
-| Configuration | Test Accuracy | Parameters | Key Features |
-|--------------|---------------|------------|--------------|
-| Config 5 | **14.33%** | 7.3M | Multiple FC layers |
-| Config 6 | 14.15% | 13.6M | Balanced 3-layer CNN |
-| Config 2 | 5.33% | 3.6M | Low dropout baseline |
-| Config 1 | 3.33% | 14.5M | Shallow network |
-| Config 4 | 3.03% | 3.6M | No pooling strategy |
+| Configuration | Test Accuracy | Val Accuracy | Parameters | Key Features |
+|--------------|---------------|--------------|------------|--------------|
+| Config 6 | **39.70%** | 40.36% | 13.6M | Balanced 3-layer CNN |
+| Config 5 | 24.94% | 26.91% | 7.3M | Multiple FC layers |
+| Config 3 | 14.15% | 15.67% | 3.6M | Baseline with dropout |
+| Config 4 | 14.09% | 13.94% | 3.6M | No pooling strategy |
+| Config 2 | 3.03% | 3.06% | 3.6M | Low dropout baseline |
+| Config 1 | 3.03% | 3.06% | 14.5M | Shallow network |
 
 #### Key Findings
 
-1. **FC Layer Impact:** Multiple FC layers (Config 5) outperformed single FC layer architectures
-2. **Depth vs. Performance:** 3-4 convolutional layers showed optimal balance
-3. **Pooling Strategy:** Max pooling (stride=2) outperformed stride-based downsampling
-4. **Dropout Effect:** Moderate dropout (0.3) helped prevent overfitting
-5. **Parameter Efficiency:** Config 5 achieved best accuracy with moderate parameter count
+1. **Depth is Critical:** Config 6 (3 Conv layers) achieved 39.70% accuracy, significantly outperforming 2-layer architectures
+2. **FC Layer Impact:** Multiple FC layers (Config 5) improved performance to 24.94%, showing the importance of feature learning capacity
+3. **Dropout Effect:** Moderate dropout (0.3) in Config 3 (14.15%) outperformed low dropout (0.1) in Config 2 (3.03%)
+4. **Pooling Strategy:** Max pooling (Config 3: 14.15%) slightly outperformed stride-based downsampling (Config 4: 14.09%)
+5. **Architecture Balance:** Config 6's balanced architecture (3 Conv + 2 FC layers) achieved the best performance
 
 #### Performance Trends
 
-- **1 Conv Layer:** Average 3.33% accuracy
-- **2 Conv Layers:** Average 6.43% accuracy
-- **3 Conv Layers:** Average 13.23% accuracy
+- **1 Conv Layer:** 3.03% accuracy (Config 1)
+- **2 Conv Layers:** Average 10.55% accuracy (Configs 2, 3, 4, 5)
+- **3 Conv Layers:** 39.70% accuracy (Config 6)
 
-**Insight:** Performance plateaus around 3-4 convolutional layers, suggesting optimal depth for this dataset.
+**Insight:** Significant performance jump from 2 to 3 convolutional layers, demonstrating that depth is crucial for this dataset. The balanced architecture with 3 Conv layers and 2 FC layers achieved nearly 3x better performance than 2-layer architectures.
 
 ### Part B: Occlusion Sensitivity Results
 
 #### Quantitative Analysis
 
-- **Average Original Confidence:** 0.453
-- **Average Minimum Confidence:** 0.449
-- **Average Confidence Drop:** 0.005
+- **Average Original Confidence:** 0.558
+- **Average Minimum Confidence:** 0.533
+- **Average Confidence Drop:** 0.025
 - **Localization Strength:** **WEAK** - Model relies on distributed/contextual features
+- **Images Analyzed:** 10 correctly classified test images
 
 #### Key Observations
 
@@ -248,7 +246,7 @@ Most common confusion patterns:
 ```
 CNN-PYTORCH-MINI-IMAGENET-SOLUTION/
 │
-├── cnnPyTorchMiniImagementSolution.ipynb    # Main Jupyter notebook with all code
+├── module4projectTrial.ipynb    # Main Jupyter notebook with all code
 ├── README.md                     # This file
 │
 ├── mini_imagenet_dataset/        # Dataset directory (not in repo)
@@ -302,7 +300,7 @@ pip install torch torchvision numpy pandas matplotlib pillow tqdm jupyter
 
 ### Usage
 
-1. **Run Part A:** Execute cells sequentially to train all 8 configurations
+1. **Run Part A:** Execute cells sequentially to train all 6 configurations
 2. **View Results:** Check generated CSV and visualization files
 3. **Run Part B:** Execute occlusion sensitivity analysis on selected images
 4. **Analyze Outputs:** Review heatmaps and quantitative metrics
@@ -353,16 +351,16 @@ The project generates several visualization outputs:
 
 ### Architecture Insights
 
-1. **Depth Matters:** 3-4 convolutional layers provide optimal performance for this dataset
-2. **FC Layers Enhance Learning:** Multiple FC layers improve feature representation
-3. **Pooling is Important:** Max pooling outperforms stride-based downsampling
-4. **Dropout Prevents Overfitting:** Moderate dropout (0.3) helps generalization
+1. **Depth is Critical:** 3 convolutional layers (Config 6) achieved 39.70% accuracy, nearly 3x better than 2-layer architectures
+2. **FC Layers Enhance Learning:** Multiple FC layers (Config 5: 24.94%) significantly improved over single FC layer (Config 3: 14.15%)
+3. **Pooling Strategy:** Max pooling slightly outperformed stride-based downsampling, but the difference was marginal
+4. **Dropout Prevents Overfitting:** Moderate dropout (0.3) in Config 3 (14.15%) dramatically outperformed low dropout (0.1) in Config 2 (3.03%)
 
 ### Model Behavior Insights
 
-1. **Distributed Feature Learning:** Model uses distributed patterns rather than localized features
-2. **Context Dependency:** Classification relies on global image context
-3. **Similarity Confusion:** Model struggles with visually similar classes
+1. **Distributed Feature Learning:** Occlusion sensitivity analysis shows weak spatial localization (0.025 average confidence drop), indicating the model uses distributed patterns rather than localized features
+2. **Context Dependency:** Classification relies on global image context across the entire image
+3. **Performance Improvement:** The best model (Config 6) achieved 39.70% accuracy, demonstrating significant learning capability with proper architecture design
 
 ### Best Practices Demonstrated
 
