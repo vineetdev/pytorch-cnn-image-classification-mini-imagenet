@@ -207,8 +207,6 @@ Analysis of misclassified images from the best model (Config 6) reveals the foll
 
 ### 4.1 Question: Has the model learned object location OR does it classify based on surrounding/contextual cues?
 
-### 4.2 Evidence from Occlusion Sensitivity
-
 **Answer: The model primarily classifies based on CONTEXTUAL CUES and DISTRIBUTED FEATURES, NOT object location.**
 
 #### **Supporting Evidence:**
@@ -233,7 +231,7 @@ Analysis of misclassified images from the best model (Config 6) reveals the foll
    - This pattern is consistent across different classes
    - Suggests a **systematic reliance on contextual cues** rather than object-specific features
 
-### 4.3 Comparison: Object Location vs. Contextual Cues
+### 4.2 Comparison: Object Location vs. Contextual Cues
 
 | Aspect | Object Location Learning | Contextual Cue Learning | Our Model |
 |--------|-------------------------|-------------------------|-----------|
@@ -245,14 +243,14 @@ Analysis of misclassified images from the best model (Config 6) reveals the foll
 
 **Conclusion:** The evidence strongly suggests our model uses **CONTEXTUAL CUES** rather than learning object location.
 
-### 4.4 Why This Happens
+### 4.3 Why This Happens
 
 1. **Limited Training Data:** With only 400 images per class, the model may learn shortcuts through background patterns
 2. **Architecture Limitation:** The CNN architecture, while effective, may not have learned to focus attention on objects
 3. **Data Characteristics:** Images may have consistent backgrounds that become reliable cues
 4. **Feature Learning:** The model learns global patterns (texture, color, context) rather than object-specific features
 
-### 4.5 Implications
+### 4.4 Implications
 
 **Positive Aspects:**
 - Model is robust to partial occlusion (can classify even when parts are hidden)
@@ -363,5 +361,5 @@ Analysis of misclassified images from the best model (Config 6) reveals the foll
 ---
 
 **Prepared by:** Vineet Srivastava  
-**Date:** 2024  
+**Date:** 2026  
 **Project:** CNN Architecture Experimentation on Mini-ImageNet
